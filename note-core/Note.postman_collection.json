@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "Note API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "c0a68a0a-0000-4000-8000-collection-note"
+  },
+  "item": [
+    {
+      "name": "Auth - Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.data && json.data.token) {",
+              "  pm.collectionVariables.set('token', json.data.token);",
+              "  pm.test('JWT token captured', function () { pm.expect(json.data.token).to.be.a('string'); });",
+              "} else {",
+              "  pm.test('Token missing in response', function () { pm.expect.fail('No token at data.token'); });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password\"\n}"
+        },
+        "url": {
+          "raw": "{{host}}/api/auth/login",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Grades - par semestre",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{host}}/api/grades/semesters?semesterName={{semester}}&studentEtu={{etu}}",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "api",
+            "grades",
+            "semesters"
+          ],
+          "query": [
+            { "key": "semesterName", "value": "{{semester}}" },
+            { "key": "studentEtu", "value": "{{etu}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Grades - par niveau",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{host}}/api/grades/levels?levelName={{level}}&studentEtu={{etu}}",
+          "host": [
+            "{{host}}"
+          ],
+          "path": [
+            "api",
+            "grades",
+            "levels"
+          ],
+          "query": [
+            { "key": "levelName", "value": "{{level}}" },
+            { "key": "studentEtu", "value": "{{etu}}" }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "host", "value": "http://localhost:8080" },
+    { "key": "semester", "value": "S1" },
+    { "key": "level", "value": "L1" },
+    { "key": "etu", "value": "ETU001" },
+    { "key": "token", "value": "" }
+  ]
+}
+
